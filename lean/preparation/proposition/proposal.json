@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "its elements may be identified with finite formal sums $P=\\sum_{t\\in\\mathbb{R}} c_t X^t$ with $c_t\\in\\mathbb{N}$, $c_{-t}=c_t$ for every $t$",
+      "id": "real-finite-coefficient-sums",
+      "lean_fragment": "abbrev VegaCosoSkeletonSum := AddMonoidAlgebra ℕ ℝ\n\ndef vegaCosoSymmetric (p : VegaCosoSkeletonSum) : Prop := ∀ t, p.coeff (-t) = p.coeff t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $P(1)=\\sum_t c_t$ odd.",
+      "id": "fixed-count-one",
+      "lean_fragment": "noncomputable def vegaCosoAugmentation : VegaCosoSkeletonSum →+* ℕ := (AddMonoidAlgebra.lift ℕ ℕ ℝ 1).toRingHom\n\nnoncomputable def vegaCosoFixedOne : Submonoid VegaCosoSkeletonSum where\n  carrier := {p | vegaCosoSymmetric p ∧ Odd (vegaCosoAugmentation p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Multiplication is given by $X^s X^t=X^{s+t}$ and coefficient convolution. The unit is $1$.",
+      "id": "multiplication-and-unit",
+      "lean_fragment": "one_mem' := by\n    refine ⟨fun t => ?_, by simp⟩\n    rw [AddMonoidAlgebra.one_def]\n    simp [Finsupp.single_apply, eq_comm]\n  mul_mem' := by\n    rintro p q ⟨hp, hpo⟩ ⟨hq, hqo⟩\n    refine ⟨fun t => ?_, by rw [map_mul]; exact hpo.mul hqo⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $P\\in M_1$ and every pair of nonempty factorizations of $P$ into atoms of lengths $m$ and $n$",
+      "id": "two-atomic-factorizations",
+      "lean_fragment": "∀ (p : ↥vegaCosoFixedOne) (first second : List ↥vegaCosoFixedOne),\n    (∀ a ∈ first, Irreducible a) →\n    (∀ a ∈ second, Irreducible a) →\n    first.prod = p →\n    second.prod = p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonunit $P$, let $\\mathsf{L}(P)$ be the set of lengths of its factorizations into atoms. This is a nonempty finite set of positive integers.",
+      "id": "positive-finite-lengths",
+      "lean_fragment": "first.prod = p →\n    second.prod = p →\n    0 < first.length →\n    0 < second.length →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the elasticity of $M_1$ finite? Equivalently, is there a real number $R$ such that for every $P\\in M_1$ and every pair of nonempty factorizations of $P$ into atoms of lengths $m$ and $n$, one has $n\\le Rm$?",
+      "id": "uniform-elasticity-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ R : ℝ, ∀ (p : ↥vegaCosoFixedOne) (first second : List ↥vegaCosoFixedOne),\n    (∀ a ∈ first, Irreducible a) →\n    (∀ a ∈ second, Irreducible a) →\n    first.prod = p →\n    second.prod = p →\n    0 < first.length →\n    0 < second.length →\n    (second.length : ℝ) ≤ (first.length : ℝ) * R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e34f6db947a68e8dad683ac356b9d6960f50b05f",
+  "reading": {
+    "en": {
+      "contribution": "The target makes finiteness a single real bound for two positive atomic factorizations of one element. The separately cited fixed TrureTuring endpoint supplies the complete disproof by producing arbitrarily large ratios.",
+      "credit": "Juan Antonio Vega Coso poses the question in §7 item 3 and Remark 4.23 of arXiv:2610.23684v2. Proposition 4.21 gives the carrier identification and Theorem 4.22 gives a length-set example. TrureTuring receives separate credit for the disproof.",
+      "motivation": "The finite-elasticity question asks whether unequal factorization lengths can have arbitrarily large ratios in the one-fixed-point monoid. Fixed-point erasure, used for the full monoid, cannot occur in this divisor-closed submonoid.",
+      "statement": "Let $M_1$ be the reduced multiplicative monoid of nonempty spectral duality skeletons with exactly one fixed point. By Proposition 4.21, its elements may be identified with finite formal sums $P=\\sum_{t\\in\\mathbb{R}} c_t X^t$ with $c_t\\in\\mathbb{N}$, $c_{-t}=c_t$ for every $t$, and $P(1)=\\sum_t c_t$ odd. Multiplication is given by $X^s X^t=X^{s+t}$ and coefficient convolution. The unit is $1$. An atom is a nonunit that cannot be written as the product of two nonunits in $M_1$.\n\nFor each nonunit $P$, let $\\mathsf{L}(P)$ be the set of lengths of its factorizations into atoms. This is a nonempty finite set of positive integers. The elasticity of $P$ is $\\max\\mathsf{L}(P)/\\min\\mathsf{L}(P)$.\n\nIs the elasticity of $M_1$ finite? Equivalently, is there a real number $R$ such that for every $P\\in M_1$ and every pair of nonempty factorizations of $P$ into atoms of lengths $m$ and $n$, one has $n\\le Rm$?",
+      "title": "Finite Elasticity of the One-Fixed-Point Skeleton Monoid (Vega Coso)"
+    },
+    "zh": {
+      "contribution": "Lean 用一个实数统一约束同一元素的任意两个正原子分解长度。固定版本的 TrureTuring 声明给出比值任意大的见证，因而可用于否证该统一上界。",
+      "credit": "原问题出自 Juan Antonio Vega Coso 的 arXiv:2610.23684v2 第 7 节第 3 项及注 4.23。命题 4.21 给出幺半群同构，定理 4.22 给出长度集的例子。完整否证另归功于所引 TrureTuring 声明。",
+      "motivation": "固定不动点数为一时，每个乘积因子也恰有一个不动点。这个问题考查在该约束下，同一元素的原子分解长度之比能否任意大。",
+      "statement": "设 $M_1$ 为恰有一个不动点的非空谱对偶骨架所成的约化乘法幺半群。由命题 4.21，可将其元素表示为有限形式和 $P=\\sum_{t\\in\\mathbb{R}} c_t X^t$，其中 $c_t\\in\\mathbb{N}$，对每个 $t$ 都有 $c_{-t}=c_t$，且 $P(1)=\\sum_t c_t$ 为奇数。乘法由 $X^s X^t=X^{s+t}$ 和系数卷积给出，单位元为 $1$。原子是不能在 $M_1$ 中写成两个非单位元之积的非单位元。\n\n对每个非单位元 $P$，设 $\\mathsf{L}(P)$ 为其原子分解的长度集合。这是一个非空的有限正整数集。$P$ 的弹性为 $\\max\\mathsf{L}(P)/\\min\\mathsf{L}(P)$。\n\n$M_1$ 的弹性是否有限？换言之，是否存在实数 $R$，使得对每个 $P\\in M_1$，以及 $P$ 的任意两个长度分别为 $m$ 和 $n$ 的非空原子分解，都有 $n\\le Rm$？",
+      "title": "单不动点骨架幺半群的弹性是否有限（Vega Coso）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-082759-CE2C-VegaCosoFixedOneElasticity",
+  "review_scope": {
+    "boundary_cases": "Odd augmentation excludes zero and allows the identity. A factorization of the identity into atoms can only be empty, so positivity excludes it without removing any ratios of nonunits.",
+    "correspondence": {
+      "conclusion": "The inequality bounds the second length divided by the first by one real R, chosen before the element and the lists. The positive target expresses finite elasticity.",
+      "correspondence": "Since each nonunit has a nonempty finite set of positive lengths, control of the extreme ratio is equivalent to control for every ordered pair. Every length has a list representative and order does not affect the product or length.",
+      "definitions": "Finite symmetric real-exponent formal sums with natural coefficients and odd augmentation represent the fixed-one carrier by Proposition 4.21. Length counts irreducible factors and elasticity uses the largest-to-smallest length ratio.",
+      "hypotheses": "Both lists consist of irreducibles in the fixed-one carrier. They multiply to the same element and both have positive length. The full set of real exponents is allowed for the element and every factor.",
+      "reviewer": "site-review-KBs0kPJVLkagxyz_dyUqtbUSdgrCuoY48HdIXvhwmm8",
+      "scope": "The target is precisely the question in §7 item 3 and Remark 4.23. Theorem 4.22 establishes non-half-factoriality, Theorem 4.18 concerns the full monoid, and item 4 concerns distinct length-set questions.",
+      "source_statement": "ArXiv:2610.23684v2, p. 33, §7 item 3 asks whether the reduced submonoid of skeletons with exactly one fixed point has finite elasticity. Remark 4.23, p. 25, explicitly leaves the same question open."
+    },
+    "dependencies": "Proposition 2.2, Definition 2.4 and Remark 2.7 fix the operation and reduction. Propositions 4.1 and 4.21 and §4.6 justify the formulation. The target imports Mathlib and is independent of the cited disproof.",
+    "domains": "Coefficients are natural numbers, exponents range over the full additive real group, and finite support is intrinsic to the algebra. Factorization lengths are naturals compared in the reals.",
+    "nonvacuity": "Theorem 4.22 supplies lengths two and three for one nonunit with fixed count one. Proposition 4.1 and divisor closure give a positive length set for every nonunit.",
+    "preparer": "site-publication-e34f6db947a68e8dad683ac356b9d6960f50b05f",
+    "reviewer": "site-review-KBs0kPJVLkagxyz_dyUqtbUSdgrCuoY48HdIXvhwmm8",
+    "source_sha256": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe",
+    "target_digest": "0cdb31b2f76675d3f01bdae9c3d5c65f79a8c9ac3261f2c8b3cb5b14bf7481e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Juan Antonio Vega Coso"
+    ],
+    "locator": "§7, item 3, p. 33, “The submonoid f = 1.” The question is also stated in Remark 4.23, p. 25.",
+    "path": "README.md",
+    "prior_credit": "Vega Coso poses the finiteness question and gives an element of length set {2, 3} in Theorem 4.22. TrureTuring proves unbounded elasticity in the fixed-count-one monoid of Proposition 4.21 through VegaCoso.two_atomic_factorizations_real at the cited revision.",
+    "revision": "e34f6db947a68e8dad683ac356b9d6960f50b05f",
+    "sha256": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe"
+  },
+  "source_digest": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe",
+  "sources": {
+    "README.md": {
+      "sha256": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev VegaCosoSkeletonSum := AddMonoidAlgebra ℕ ℝ\n\ndef vegaCosoSymmetric (p : VegaCosoSkeletonSum) : Prop := ∀ t, p.coeff (-t) = p.coeff t\n\nnoncomputable def vegaCosoAugmentation : VegaCosoSkeletonSum →+* ℕ := (AddMonoidAlgebra.lift ℕ ℕ ℝ 1).toRingHom\n\nnoncomputable def vegaCosoFixedOne : Submonoid VegaCosoSkeletonSum where\n  carrier := {p | vegaCosoSymmetric p ∧ Odd (vegaCosoAugmentation p)}\n  one_mem' := by\n    refine ⟨fun t => ?_, by simp⟩\n    rw [AddMonoidAlgebra.one_def]\n    simp [Finsupp.single_apply, eq_comm]\n  mul_mem' := by\n    rintro p q ⟨hp, hpo⟩ ⟨hq, hqo⟩\n    refine ⟨fun t => ?_, by rw [map_mul]; exact hpo.mul hqo⟩\n    rw [AddMonoidAlgebra.coeff_mul_apply_left, AddMonoidAlgebra.coeff_mul_apply_left,\n      Finsupp.sum, Finsupp.sum]\n    refine Finset.sum_nbij' Neg.neg Neg.neg ?_ ?_ (fun _ _ => neg_neg _)\n      (fun _ _ => neg_neg _) ?_\n    · intro a ha\n      simpa only [Finsupp.mem_support_iff, hp a] using ha\n    · intro a ha\n      simpa only [Finsupp.mem_support_iff, hp a] using ha\n    · intro a _\n      rw [hp a, neg_neg, ← neg_add, hq]\n\n/-- A common bound on the ratio of any two positive atomic factorization lengths. -/\ndef wishpool_target_prop : Prop :=\n  ∃ R : ℝ, ∀ (p : ↥vegaCosoFixedOne) (first second : List ↥vegaCosoFixedOne),\n    (∀ a ∈ first, Irreducible a) →\n    (∀ a ∈ second, Irreducible a) →\n    first.prod = p →\n    second.prod = p →\n    0 < first.length →\n    0 < second.length →\n    (second.length : ℝ) ≤ (first.length : ℝ) * R\n",
+    "state": "preparing",
+    "target_digest": "0cdb31b2f76675d3f01bdae9c3d5c65f79a8c9ac3261f2c8b3cb5b14bf7481e1"
+  },
+  "target_id": "proposition"
+}
