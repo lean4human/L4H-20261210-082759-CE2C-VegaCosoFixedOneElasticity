@@ -13,7 +13,9 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
     (mul_nonneg htwo (le_max_right R 0)).trans_lt hbound
   have hlonger : 0 < longer.length := by exact_mod_cast hlongerReal
   have hle : (longer.length : ℝ) ≤ 2 * R := by
-    simpa only [hslen, Nat.cast_ofNat] using hR p shorter longer hs hl hsp hlp hshorter hlonger
+    have hslenReal : (shorter.length : ℝ) = 2 := by exact_mod_cast hslen
+    rw [← hslenReal]
+    exact hR p shorter longer hs hl hsp hlp hshorter hlonger
   have hlt : 2 * R < (longer.length : ℝ) :=
     (mul_le_mul_of_nonneg_left (le_max_left R 0) htwo).trans_lt hbound
   exact (not_lt_of_ge hle) hlt
