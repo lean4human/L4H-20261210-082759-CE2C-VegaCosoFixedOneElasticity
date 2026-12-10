@@ -24,6 +24,30 @@
           "value": "这个问题考查恰有一个不动点时，分解长度之间的比值是否存在统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Odd augmentation excludes zero and allows the identity. A factorization of the identity into atoms can only be empty, so positivity excludes it without removing any ratios of nonunits.",
+        "correspondence": {
+          "conclusion": "The inequality bounds the second length divided by the first by one real R, chosen before the element and the lists. The positive target expresses finite elasticity.",
+          "correspondence": "Since each nonunit has a nonempty finite set of positive lengths, control of the extreme ratio is equivalent to control for every ordered pair. Every length has a list representative and order does not affect the product or length.",
+          "definitions": "Finite symmetric real-exponent formal sums with natural coefficients and odd augmentation represent the fixed-one carrier by Proposition 4.21. Length counts irreducible factors and elasticity uses the largest-to-smallest length ratio.",
+          "hypotheses": "Both lists consist of irreducibles in the fixed-one carrier. They multiply to the same element and both have positive length. The full set of real exponents is allowed for the element and every factor.",
+          "reviewer": "site-review-KBs0kPJVLkagxyz_dyUqtbUSdgrCuoY48HdIXvhwmm8",
+          "scope": "The target is precisely the question in §7 item 3 and Remark 4.23. Theorem 4.22 establishes non-half-factoriality, Theorem 4.18 concerns the full monoid, and item 4 concerns distinct length-set questions.",
+          "source_statement": "ArXiv:2610.23684v2, p. 33, §7 item 3 asks whether the reduced submonoid of skeletons with exactly one fixed point has finite elasticity. Remark 4.23, p. 25, explicitly leaves the same question open."
+        },
+        "dependencies": "Proposition 2.2, Definition 2.4 and Remark 2.7 fix the operation and reduction. Propositions 4.1 and 4.21 and §4.6 justify the formulation. The target imports Mathlib and is independent of the cited disproof.",
+        "domains": "Coefficients are natural numbers, exponents range over the full additive real group, and finite support is intrinsic to the algebra. Factorization lengths are naturals compared in the reals.",
+        "evidence": {
+          "audit_sha256": "e2187d6a8b541d36f570256d73dc17d095979f52afc9aabc5a60568aa9ed7cd6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75bf15278ae74b978986487e659c6170e69370873b065d0eae1d8e71df6e0b6d"
+        },
+        "nonvacuity": "Theorem 4.22 supplies lengths two and three for one nonunit with fixed count one. Proposition 4.1 and divisor closure give a positive length set for every nonunit.",
+        "preparer": "site-publication-e34f6db947a68e8dad683ac356b9d6960f50b05f",
+        "reviewer": "site-review-KBs0kPJVLkagxyz_dyUqtbUSdgrCuoY48HdIXvhwmm8",
+        "source_sha256": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe",
+        "target_digest": "0cdb31b2f76675d3f01bdae9c3d5c65f79a8c9ac3261f2c8b3cb5b14bf7481e1"
+      },
       "source": {
         "authors": [
           "Juan Antonio Vega Coso"
@@ -34,7 +58,7 @@
         "revision": "e34f6db947a68e8dad683ac356b9d6960f50b05f",
         "sha256": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0cdb31b2f76675d3f01bdae9c3d5c65f79a8c9ac3261f2c8b3cb5b14bf7481e1"
     }
   }
