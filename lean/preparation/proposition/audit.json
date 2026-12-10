@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The exponent zero satisfies symmetry automatically. Exponents outside the support have zero coefficient and remain in the universal test.",
+      "clause": "real-finite-coefficient-sums",
+      "conclusion": "The Lean algebra and symmetry predicate encode the symmetric finite formal sums in the manuscript over the specified real exponent domain.",
+      "definitions": "AddMonoidAlgebra ℕ ℝ is the finite-support monoid algebra on the additive reals with natural-number coefficients, including zero.",
+      "dependencies": "Paper §2.2, p. 5, defines the real-exponent encoding, including natural coefficients and symmetry. Mathlib provides the finite-support monoid algebra.",
+      "hypotheses": "The symmetry predicate compares the coefficients at −t and t. The subtype applies the same condition to both products and factors.",
+      "nonvacuity": "For example, the unit supported at exponent zero lies in the symmetry carrier, and there are symmetric sums supported at opposite real exponents.",
+      "quantifiers": "The coefficient symmetry is universal in t over all real exponents. The algebra is finitely supported and the exponent type is shared by the element and all factors.",
+      "scope_and_credit": "The real-exponent encoding is credited to the cited paper here. The formal carrier covers arbitrary real exponents, including for irreducibility tests.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero sum is excluded by oddness. The fixed-point count is one even when the central coefficient is larger, because balanced two-cycles also contribute there.",
+      "clause": "fixed-count-one",
+      "conclusion": "The map (P,1) ↦ P identifies precisely the permissible fixed-count-one pairs with the subtype. It preserves multiplication and has inverse P ↦ (P,1).",
+      "definitions": "Mapping each formal basis monomial to one computes the sum of its natural coefficients. Odd augmentation means this sum is congruent to one modulo two.",
+      "dependencies": "Definition 2.4 gives the central coefficient conditions. Proposition 4.21 gives the multiplicative identification and divisor closure via f(A) f(B) = 1.",
+      "hypotheses": "Under symmetry all nonzero exponents pair up, so odd augmentation is equivalent to an odd central coefficient. Such a natural coefficient is at least one.",
+      "nonvacuity": "The identity has augmentation one. A skeleton with a fixed point and one balanced orbit has augmentation three and gives a nonunit in the same subtype.",
+      "quantifiers": "Membership imposes symmetry and odd augmentation for every element and every atom in either list. The factorization test quantifies within that same subtype.",
+      "scope_and_credit": "Proposition 4.21 is Vega Coso’s identification. The target has fixed-point count one and concerns the reduced nonempty skeleton monoid with that count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent zero the identity has coefficient one. The remaining coefficients are zero. Reduction by the degree units leaves only this identity as a unit.",
+      "clause": "multiplication-and-unit",
+      "conclusion": "The Submonoid uses the same convolution as the skeleton identification and contains its identity. A multiplicative inverse forces augmentation one, which in the symmetric subtype forces the identity.",
+      "definitions": "The monoid algebra multiplies by adding basis exponents and convolving coefficients. It has identity the coefficient-one monomial at exponent zero.",
+      "dependencies": "Proposition 2.2 and Theorem 2.6 supply componentwise multiplication. Remark 2.7 passes to the degree-free reduced monoid and identifies its units.",
+      "hypotheses": "Products preserve odd augmentation by multiplicativity. Reflection preserves the product by symmetry of both factors and reindexing the convolution.",
+      "nonvacuity": "The identity and each of its products are defined inside the carrier. Multiplying odd augmentations yields another odd augmentation.",
+      "quantifiers": "The inherited multiplication combines all pairs of real exponents in the two finite supports. The identity belongs to the subtype with no further parameter.",
+      "scope_and_credit": "The law belongs to the paper’s reduced multiplicative monoid. The formalization does not include the degree coordinate or the empty skeleton.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two lists may coincide. Factors with other fixed-point counts cannot enter a decomposition, since natural fixed-point counts multiply to one.",
+      "clause": "two-atomic-factorizations",
+      "conclusion": "These product equalities and irreducibility conditions express two atomic factorizations of one element. Choosing lists preserves length regardless of order.",
+      "definitions": "Irreducible means a nonunit whose expression as a product forces one factor to be a unit. The definition takes both factors in the subtype.",
+      "dependencies": "Irreducible and List.prod provide the formal tests. Proposition 4.21 makes irreducibility of these elements agree with that in the full reduced monoid.",
+      "hypotheses": "Each entry of each list must be irreducible, and each entire list must multiply to the same p. Repetitions within either list are allowed.",
+      "nonvacuity": "Theorem 4.22 supplies honest atomic factorizations in the subtype, including one element with lengths two and three.",
+      "quantifiers": "After choosing the common bound, the proposition quantifies over every element and every ordered pair of lists in the fixed-one carrier.",
+      "scope_and_credit": "Theorem 4.22 establishes the existence of unequal lengths in this carrier. Its example and the finite-elasticity question have different conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list has product one and length zero. A positive list of nonunits cannot have product one in this commutative monoid.",
+      "clause": "positive-finite-lengths",
+      "conclusion": "The length sets of the nonunits have positive minima and finite maxima, so the numerical elasticity is well-defined for every nonunit.",
+      "definitions": "List.length counts every atom, with multiplicity. The paper’s length set consists of the possible values of this count for a given nonunit.",
+      "dependencies": "Proposition 4.1 uses multiplicativity of the number of sites and the prime factor count to bound lengths. Proposition 4.21 transfers that argument to the divisor-closed submonoid.",
+      "hypotheses": "Proposition 4.1 and divisor closure ensure a factorization of each nonunit and an upper bound on its natural lengths. Every such factorization is nonempty.",
+      "nonvacuity": "An atom itself has a singleton list of length one. Theorem 4.22 also provides a nonunit with at least two possible positive lengths.",
+      "quantifiers": "Both lengths must be positive for the ordered pair to constrain the bound. The Lean domain includes the identity, where these hypotheses cannot hold.",
+      "scope_and_credit": "The length-set facts are source prerequisites that justify the equivalent bound on lists. The target asks only about the uniform bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No denominator can be zero. Equal singleton-list choices force any feasible R to be at least one, so an explicit nonnegativity premise on R is unnecessary.",
+      "clause": "uniform-elasticity-bound",
+      "conclusion": "Any common bound on the extrema bounds every second-to-first ratio. Conversely, choosing a minimum length as first and a maximum as second bounds each element’s elasticity.",
+      "definitions": "Section 4.6 defines monoid elasticity as the supremum of largest-to-smallest length ratios. The target encodes its finiteness as real boundedness.",
+      "dependencies": "The correspondence uses the elasticity definition in §4.6, existence and bounded lengths from Proposition 4.1, and the carrier isomorphism from Proposition 4.21.",
+      "hypotheses": "For a qualifying pair the first length is a positive natural, so dividing the final inequality by its real cast preserves order.",
+      "nonvacuity": "The monoid contains nonunits and atoms, and Theorem 4.22 gives length sets with distinct values, so a candidate uniform bound has genuine constraints.",
+      "quantifiers": "One existential real bound precedes the universal quantifiers over the element and both lists. It may depend on the monoid only.",
+      "scope_and_credit": "Register Vega Coso’s open question at §7 item 3 and Remark 4.23 in the positive finite direction. The later TrureTuring theorem supplies a disproof of that direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75bf15278ae74b978986487e659c6170e69370873b065d0eae1d8e71df6e0b6d",
+  "repository": "lean4human/L4H-20261210-082759-CE2C-VegaCosoFixedOneElasticity",
+  "reviewer_operation": "site-review-KBs0kPJVLkagxyz_dyUqtbUSdgrCuoY48HdIXvhwmm8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the verbatim frozen manuscript and Lean bytes with §2.2, Definition 2.4, Theorem 2.6, Remark 2.7, Propositions 4.1 and 4.21, §4.6, Remark 4.23 and §7 item 3 in the fixed paper. The carrier, full real-exponent factor domain, multiplication, identity, both atomic-list hypotheses, common product, positivity and global bound all match. Selecting the minimum and maximum lengths recovers the paper’s definition, and the same bound controls every ordered pair. Theorem 4.22 answers half-factoriality and leaves this finiteness question open in the paper. The separately pinned Lean theorem provides the later disproof.",
+  "source_digest": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe",
+  "target_id": "proposition"
+}
