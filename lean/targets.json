@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-082759-CE2C-VegaCosoFixedOneElasticity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M_1$ be the reduced multiplicative monoid of nonempty spectral duality skeletons with exactly one fixed point. By Proposition 4.21, its elements may be identified with finite formal sums $P=\\sum_{t\\in\\mathbb{R}} c_t X^t$ with $c_t\\in\\mathbb{N}$, $c_{-t}=c_t$ for every $t$, and $P(1)=\\sum_t c_t$ odd. Multiplication is given by $X^s X^t=X^{s+t}$ and coefficient convolution. The unit is $1$. An atom is a nonunit that cannot be written as the product of two nonunits in $M_1$.\n\nFor each nonunit $P$, let $\\mathsf{L}(P)$ be the set of lengths of its factorizations into atoms. This is a nonempty finite set of positive integers. The elasticity of $P$ is $\\max\\mathsf{L}(P)/\\min\\mathsf{L}(P)$.\n\nIs the elasticity of $M_1$ finite? Equivalently, is there a real number $R$ such that for every $P\\in M_1$ and every pair of nonempty factorizations of $P$ into atoms of lengths $m$ and $n$, one has $n\\le Rm$?",
+          "title": "Finite Elasticity of the One-Fixed-Point Skeleton Monoid (Vega Coso)",
+          "value": "This question asks whether a single multiplicative bound controls the discrepancy between factorization lengths when the fixed-point count is one."
+        },
+        "zh": {
+          "statement": "设 $M_1$ 为恰有一个不动点的非空谱对偶骨架所成的约化乘法幺半群。由命题 4.21，可将其元素表示为有限形式和 $P=\\sum_{t\\in\\mathbb{R}} c_t X^t$，其中 $c_t\\in\\mathbb{N}$，对每个 $t$ 都有 $c_{-t}=c_t$，且 $P(1)=\\sum_t c_t$ 为奇数。乘法由 $X^s X^t=X^{s+t}$ 和系数卷积给出，单位元为 $1$。原子是不能在 $M_1$ 中写成两个非单位元之积的非单位元。\n\n对每个非单位元 $P$，设 $\\mathsf{L}(P)$ 为其原子分解的长度集合。这是一个非空的有限正整数集。$P$ 的弹性为 $\\max\\mathsf{L}(P)/\\min\\mathsf{L}(P)$。\n\n$M_1$ 的弹性是否有限？换言之，是否存在实数 $R$，使得对每个 $P\\in M_1$，以及 $P$ 的任意两个长度分别为 $m$ 和 $n$ 的非空原子分解，都有 $n\\le Rm$？",
+          "title": "单不动点骨架幺半群的弹性是否有限（Vega Coso）",
+          "value": "这个问题考查恰有一个不动点时，分解长度之间的比值是否存在统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Juan Antonio Vega Coso"
+        ],
+        "locator": "§7, item 3, p. 33, “The submonoid f = 1.” The question is also stated in Remark 4.23, p. 25.",
+        "path": "README.md",
+        "prior_credit": "Vega Coso poses the finiteness question and gives an element of length set {2, 3} in Theorem 4.22. TrureTuring proves unbounded elasticity in the fixed-count-one monoid of Proposition 4.21 through VegaCoso.two_atomic_factorizations_real at the cited revision.",
+        "revision": "e34f6db947a68e8dad683ac356b9d6960f50b05f",
+        "sha256": "e8ca7da17db60350572b7ab3963037d999915b98c3828dab255cbd436086bbbe"
+      },
+      "state": "preparing",
+      "target_digest": "0cdb31b2f76675d3f01bdae9c3d5c65f79a8c9ac3261f2c8b3cb5b14bf7481e1"
+    }
+  }
 }
